@@ -1,0 +1,131 @@
+<!doctype html>
+<!--
+نِبراس — نسخة متعددة الملفات جاهزة للنشر على GitHub Pages.
+تُفتح عبر index.html بعد رفع المشروع إلى GitHub Pages.
+لا تعتمد على React أو build system، ولا تعدّل أي ملف في تطبيق TanStack Start.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>نِبراس — بحث الجرافيك ديزاين + دليل أدوات الذكاء الاصطناعي</title>
+<meta
+name="description"
+content="نِبراس: ابحث في أكثر من 17 مصدراً للمصممين، وتصفّح دليل 300 أداة ذكاء اصطناعي مصنّفة في 7 مجالات."
+/>
+<meta name="theme-color" content="#080d18" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+rel="stylesheet"
+/>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+<div class="header-inner">
+<div class="brand">
+<span class="brand-mark" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 2h8l4 10H4L8 2Z" />
+<path d="M12 12v6" />
+<path d="M8 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H8Z" />
+</svg>
+</span>
+<div class="brand-text">
+<h1>نِبراس</h1>
+<p>بحث الجرافيك + دليل أدوات AI</p>
+</div>
+</div>
+<span class="saved-badge" title="المصادر المحفوظة">
+<svg viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true">
+<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+</svg>
+المحفوظ
+<b id="saved-count">0</b>
+</span>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<h2>ابحث مرة واحدة، <span class="accent">واكتشف في كل مكان</span></h2>
+<p class="lede">
+اكتب عبارة البحث مرة واحدة، واحصل على روابط جاهزة في YouTube وPinterest
+وBehance وDribbble وUnsplash وأكثر من 17 مصدراً للمصممين.
+</p>
+
+<form id="search-form" class="search-shell" role="search" autocomplete="off">
+<label for="q" class="sr-only">عبارة البحث</label>
+<span class="lead-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="11" cy="11" r="8" />
+<path d="m21 21-4.3-4.3" />
+</svg>
+</span>
+<input
+id="q"
+name="q"
+type="search"
+placeholder="ابحث في الفهرس — مثال: شعار مقهى، خط عربي، هوية بصرية"
+aria-describedby="search-hint"
+/>
+<button type="submit">بحث</button>
+</form>
+
+<p class="hint-row" id="search-hint">
+<kbd>Enter</kbd> لفتح بحث الويب مباشرة · اضغط نجمة على أي بطاقة لحفظها هنا
+</p>
+<p class="jump-line">
+أو <a href="#ai-section" class="jump-link">تصفّح دليل أدوات الذكاء الاصطناعي ↓</a>
+</p>
+</section>
+
+<div class="chips" id="chips" role="tablist" aria-label="تصفية المصادر"></div>
+
+<div class="grid" id="grid"></div>
+
+<section class="saved-section" id="saved-section" aria-labelledby="saved-title">
+<h2 id="saved-title">محفوظاتي</h2>
+<div class="saved-list" id="saved-list"></div>
+</section>
+
+<!-- ═══ دليل أدوات الذكاء الاصطناعي ═══ -->
+<section class="ai-section" id="ai-section" aria-labelledby="ai-title">
+<div class="section-head">
+<div>
+<h2 id="ai-title">دليل أدوات الذكاء الاصطناعي</h2>
+<p>300 أداة مصنّفة في 7 مجالات — ابحث أو صفِّ حسب المجال.</p>
+</div>
+<span class="count-pill" id="ai-count" aria-live="polite">300 أداة</span>
+</div>
+
+<div class="search-shell ai-search">
+<label for="ai-q" class="sr-only">ابحث عن أداة ذكاء اصطناعي</label>
+<span class="lead-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="11" cy="11" r="8" />
+<path d="m21 21-4.3-4.3" />
+</svg>
+</span>
+<input id="ai-q" type="search" placeholder="ابحث باسم الأداة — مثال: Canva، Runway، Whisper" />
+</div>
+
+<div class="chips" id="ai-chips" role="tablist" aria-label="تصفية حسب المجال"></div>
+
+<div class="ai-grid" id="ai-grid"></div>
+</section>
+</main>
+
+<footer class="site-footer">
+نِبراس — نسخة مستقلة تعمل بلا خادم. كل الروابط تُبنى محلياً في متصفحك،
+ولا تُرسل عبارة البحث إلى أي وسيط.
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
